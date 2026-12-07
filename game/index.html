@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Last Lantern of Brinehollow — a point-and-click adventure</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="stage" aria-label="The Last Lantern of Brinehollow, a point and click adventure game">
+  <header id="topbar">
+    <div id="title-block">
+      <h1>THE LAST LANTERN <span>of Brinehollow</span></h1>
+      <p id="objective">Objective: relight the beacon before the mail ship reaches the rocks.</p>
+    </div>
+    <div id="top-tools">
+      <div id="clock" title="Minutes until the mail ship reaches the rocks">⛵ <b id="clock-mins">47</b> min to the rocks</div>
+      <button id="hint-btn" type="button">💡 Hint</button>
+      <button id="sound-btn" type="button">🔊 Sound</button>
+      <button id="save-btn" type="button">💾 Save</button>
+      <button id="restart-btn" type="button">↺ Restart</button>
+    </div>
+  </header>
+
+  <section id="scene-wrap">
+    <div id="scene" role="img" aria-label="Painted adventure scene"></div>
+    <div id="hotspot-layer"></div>
+    <div id="cursor-label" hidden></div>
+    <div id="speech" hidden>
+      <div id="speech-name">Mira</div>
+      <p id="speech-text"></p>
+      <button id="speech-next" type="button">Continue ▸</button>
+    </div>
+    <div id="scene-banner" hidden></div>
+    <div id="ending-card" hidden>
+      <h2 id="ending-title">THE BEACON BURNS AGAIN</h2>
+      <p id="ending-text"></p>
+      <p id="ending-stats"></p>
+      <button id="play-again-btn" type="button">Play again</button>
+    </div>
+  </section>
+
+  <footer id="bottom-bar">
+    <nav id="verb-bar" aria-label="Verbs">
+      <button type="button" data-verb="look">👁 Look</button>
+      <button type="button" data-verb="talk">💬 Talk</button>
+      <button type="button" data-verb="take">✋ Take</button>
+      <button type="button" data-verb="use" class="active">⚙ Use</button>
+    </nav>
+    <div id="inventory-wrap">
+      <div id="inventory-label">INVENTORY <span id="selected-item-name"></span></div>
+      <div id="inventory"></div>
+    </div>
+    <div id="journal">
+      <div id="journal-label">MIRA'S JOURNAL</div>
+      <p id="journal-text">Father's note: “Mira — if the lamp dies, trust the harbour. Everything you need is already here.”</p>
+    </div>
+  </footer>
+  <p id="help-line">Click a glowing hotspot to walk there and act · right-click to look · click an inventory item, then a hotspot, to use it there · H = hint · Esc = put item away</p>
+</main>
+<script type="module" src="src/adventure-engine.js"></script>
+</body>
+</html>
